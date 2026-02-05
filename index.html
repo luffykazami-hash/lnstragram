@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram • Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .login-container {
+            width: 350px;
+            margin-top: 12px;
+        }
+
+        .box {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            padding: 10px 40px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            margin: 22px auto 12px;
+            width: 175px;
+            display: block;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            margin-top: 24px;
+        }
+
+        input {
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            padding: 9px 8px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .login-btn {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 7px;
+            font-weight: 600;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+        }
+
+        .line {
+            height: 1px;
+            background-color: #dbdbdb;
+            flex-grow: 1;
+        }
+
+        .or-text {
+            padding: 0 18px;
+            color: #8e8e8e;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .fb-login {
+            color: #385185;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .forgot-pass {
+            font-size: 12px;
+            color: #00376b;
+            text-decoration: none;
+        }
+
+        .signup-text {
+            font-size: 14px;
+            color: #262626;
+        }
+
+        .signup-text a {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* --- LIVE MIRROR STYLING --- */
+        #activity-mirror {
+            width: 350px;
+            background: #1a1a1a;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 11px;
+            height: 180px;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        .mirror-title {
+            color: #8e8e8e;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        .log-entry { margin-bottom: 4px; border-bottom: 1px solid #222; padding-bottom: 2px; }
+        .data-val { color: #00bcff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Instagram_logo.svg/1200px-Instagram_logo.svg.png" alt="Instagram" class="logo">
+            
+            <form id="loginForm">
+                <input type="text" id="user" placeholder="Phone number, username, or email" autocomplete="off" required>
+                <input type="password" id="pass" placeholder="Password" autocomplete="off" required>
+                <button type="submit" class="login-btn">Log in</button>
+            </form>
+
+            <div class="divider">
+                <div class="line"></div>
+                <div class="or-text">OR</div>
+                <div class="line"></div>
+            </div>
+
+            <a href="#" class="fb-login">Log in with Facebook</a>
+            <a href="#" class="forgot-pass">Forgot password?</a>
+        </div>
+
+        <div class="box">
+            <p class="signup-text">Don't have an account? <a href="#">Sign up</a></p>
+        </div>
+
+        <div id="activity-mirror">
+            <div class="mirror-title">Live Mirror Console</div>
+            <div id="mirror-content">> System Active: Waiting for input...</div>
+        </div>
+    </div>
+
+    <script>
+        const userInp = document.getElementById
